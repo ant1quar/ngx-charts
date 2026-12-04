@@ -48,7 +48,10 @@ export class CountUpDirective implements OnChanges, OnDestroy {
 
   private animationReq: number | undefined;
 
-  constructor(private cd: ChangeDetectorRef, element: ElementRef) {
+  constructor(
+    private cd: ChangeDetectorRef,
+    element: ElementRef
+  ) {
     this.nativeElement = element.nativeElement;
   }
 
@@ -56,7 +59,6 @@ export class CountUpDirective implements OnChanges, OnDestroy {
     if (
       changes['countTo'] ||
       changes['countFrom'] ||
-      changes['valueFormatting'] ||
       changes['countDecimals'] ||
       changes['countDuration'] ||
       changes['countPrefix'] ||
@@ -95,8 +97,7 @@ export class CountUpDirective implements OnChanges, OnDestroy {
     const countTo = this.parsedCountTo;
     const countFrom = this.parsedCountFrom;
     const valueFormatting =
-      this.valueFormatting ||
-      ((value: number) => `${this.countPrefix}${value.toLocaleString()}${this.countSuffix}`);
+      this.valueFormatting || ((value: number) => `${this.countPrefix}${value.toLocaleString()}${this.countSuffix}`);
 
     const callback = ({ value, progress, finished }: { value: number; progress: number; finished: boolean }) => {
       this.value = valueFormatting(value);
